@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9c7e3">
+<title>My Princess — A Birthday Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="cloud-world" aria-hidden="true">
+  <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
+  <div class="moon"></div><div class="halo halo-one"></div><div class="halo halo-two"></div>
+</div>
+<div id="particles" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="#" aria-label="Home"><span>♡</span> our little universe</a>
+  <div class="top-actions">
+    <button id="musicBtn" class="glass-btn" aria-label="Toggle music">♫ <span>Music off</span></button>
+    <button id="fxBtn" class="glass-btn" aria-label="Toggle visual effects">✧ <span>Effects on</span></button>
+  </div>
+</header>
+
+<main>
+  <section id="hero" class="screen hero-screen">
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i> A SKY FULL OF WISHES <i></i></div>
+      <div class="hero-orbit">
+        <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
+        <div class="crystal-heart" aria-label="Glowing pink heart">♥</div>
+        <span class="orbit-star star-a">✦</span><span class="orbit-star star-b">✧</span>
+        <span class="orbit-star star-c">♡</span><span class="orbit-star star-d">✦</span>
+      </div>
+      <p class="script-intro">A little magic, just for you</p>
+      <h1>Happy Birthday,<br><em>My Princess</em></h1>
+      <p class="hero-sub">If I could gift you the whole sky, I would fill it with every reason you make my world beautiful.</p>
+      <button id="enterBtn" class="main-cta"><span>Enter your wonderland</span><b>↗</b></button>
+      <div class="hero-footnote">TURN UP YOUR SCREEN BRIGHTNESS · BEST ON MOBILE</div>
+    </div>
+    <div class="scroll-cue"><span></span> a universe made with love</div>
+  </section>
+
+  <section id="hub" class="screen hub-screen hidden">
+    <div class="section-heading">
+      <div class="eyebrow"><i></i> YOUR BIRTHDAY WONDERLAND <i></i></div>
+      <h2>Tonight, the stars<br><em>are celebrating you.</em></h2>
+      <p>Choose a little piece of magic. There is so much love waiting for you.</p>
+    </div>
+    <div class="magic-grid">
+      <button class="magic-card letters-card" data-open="letters">
+        <span class="card-icon">💌</span><span class="card-kicker">15 LITTLE LOVE NOTES</span>
+        <strong>A book from<br>my heart</strong><span class="card-arrow">Open the letters ↗</span>
+        <span class="card-orb"></span>
+      </button>
+      <button class="magic-card cake-card" data-open="cake">
+        <span class="card-icon">🎂</span><span class="card-kicker">MAKE A WISH</span>
+        <strong>Your magical<br>birthday cake</strong><span class="card-arrow">Light the candles ↗</span>
+        <span class="card-orb"></span>
+      </button>
+      <button class="magic-card garden-card" data-open="garden">
+        <span class="card-icon">🌹</span><span class="card-kicker">A GARDEN FOR YOU</span>
+        <strong>Where every<br>rose is yours</strong><span class="card-arrow">Visit the garden ↗</span>
+        <span class="card-orb"></span>
+      </button>
+    </div>
+    <div class="hub-bottom">No matter which path you choose, every one leads to you. ♡</div>
+  </section>
+
+  <section id="letters" class="screen content-screen hidden">
+    <div class="content-top"><button class="back-btn" data-back>← <span>Wonderland</span></button><div class="mini-label">LOVE LETTERS · SEALED WITH LOVE</div></div>
+    <div class="letter-heading"><div class="eyebrow">A PAGE FOR EVERY PIECE OF MY HEART</div><h2>Fifteen reasons<br><em>you are my favourite.</em></h2></div>
+    <div class="letter-progress"><div id="progressBar"></div></div>
+    <div class="letter-count"><b id="letterNumber">01</b><span> / 15</span></div>
+    <div class="letter-stage" id="letterStage">
+      <div class="letter-glow"></div>
+      <article class="letter-sheet" id="letterSheet">
+        <div class="letter-paper">
+          <div class="paper-top"><span>TO MY FAVOURITE PERSON</span><span id="paperNumber">01 / 15</span></div>
+          <div class="wax-seal">♡</div>
+          <div class="letter-kicker" id="letterKicker"></div>
+          <h3 id="letterTitle"></h3>
+          <p id="letterText"></p>
+          <div class="paper-bottom"><span>with all my heart</span><b>♥</b></div>
+        </div>
+      </article>
+      <div class="page-under"></div>
+    </div>
+    <div class="letter-controls">
+      <button id="prevLetter" class="round-btn" aria-label="Previous letter">←</button>
+      <div class="swipe-instruction"><span>↔</span> swipe to turn the page</div>
+      <button id="nextLetter" class="round-btn filled" aria-label="Next letter">→</button>
+    </div>
+    <p class="letter-foot">A little reminder: you are loved more than words can hold. ♡</p>
+  </section>
+
+  <section id="cake" class="screen content-screen hidden">
+    <div class="content-top"><button class="back-btn" data-back>← <span>Wonderland</span></button><div class="mini-label">MAKE A WISH</div></div>
+    <div class="activity-heading"><div class="eyebrow">A SWEET LITTLE CELEBRATION</div><h2>A cake as lovely<br><em>as you are.</em></h2><p>Tap the candles to light them, then make your birthday wish.</p></div>
+    <div class="cake-scene" id="cakeScene">
+      <div class="cake-aura"></div>
+      <div class="cake-platform"></div>
+      <div class="cake">
+        <div class="cake-top"></div><div class="cake-body"><div class="icing-drip"></div><div class="cake-sprinkles"></div></div>
+        <div class="cake-layer"></div>
+        <div class="cake-decoration">♡　♡　♡</div>
+        <div class="candles">
+          <button class="candle lit" aria-label="Toggle candle 1"><span class="flame"></span></button>
+          <button class="candle lit" aria-label="Toggle candle 2"><span class="flame"></span></button>
+          <button class="candle lit" aria-label="Toggle candle 3"><span class="flame"></span></button>
+        </div>
+      </div>
+      <div class="cake-sparkles">✦　✧　♡　✧　✦</div>
+    </div>
+    <div class="cake-actions"><button id="lightAll" class="soft-btn">Light the candles ✨</button><button id="blowCandles" class="main-cta small-cta"><span>Make a wish & blow</span><b>♡</b></button></div>
+    <p id="cakeMessage" class="activity-message">Close your eyes, make a beautiful wish, and tap the button. ♡</p>
+  </section>
+
+  <section id="garden" class="screen content-screen hidden">
+    <div class="content-top"><button class="back-btn" data-back>← <span>Wonderland</span></button><div class="mini-label">A GARDEN FOR YOU</div></div>
+    <div class="activity-heading"><div class="eyebrow">PICK A LITTLE MAGIC</div><h2>A thousand roses,<br><em>one for every smile.</em></h2><p>Tap a rose and let a little love bloom.</p></div>
+    <div class="rose-garden" id="roseGarden">
+      <div class="garden-moon"></div><div class="garden-hill hill-back"></div><div class="garden-hill hill-front"></div>
+      <div class="rose rose-1" data-note="Your smile makes even the cloudiest day feel golden."><span class="stem"></span><span class="bloom">✿</span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+      <div class="rose rose-2" data-note="You deserve all the softness and happiness in this world."><span class="stem"></span><span class="bloom">✿</span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+      <div class="rose rose-3" data-note="If every rose could speak, they would all tell you how wonderful you are."><span class="stem"></span><span class="bloom">✿</span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+      <div class="rose rose-4" data-note="May your life keep blooming with beautiful surprises."><span class="stem"></span><span class="bloom">✿</span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+      <div class="rose rose-5" data-note="This rose is a tiny reminder that you are cherished."><span class="stem"></span><span class="bloom">✿</span><span class="leaf l1"></span><span class="leaf l2"></span></div>
+      <div class="garden-fireflies"></div>
+    </div>
+    <div id="roseMessage" class="rose-message">Choose a rose to discover its little message. ♡</div>
+    <button id="bloomAll" class="soft-btn">Make the whole garden bloom ✨</button>
+  </section>
+
+  <section id="finale" class="screen finale-screen hidden">
+    <div class="final-heart">♥</div>
+    <div class="eyebrow"><i></i> ONE LAST WISH <i></i></div>
+    <h2>My favourite place<br>will always be <em>beside you.</em></h2>
+    <p>Happy Birthday, my love. May your days be gentle, your dreams grow wings, and your heart always find reasons to dance. Thank you for being you. This little universe is yours, today and always.</p>
+    <div class="signature">Forever yours <span>♥</span></div>
+    <button id="againBtn" class="main-cta"><span>Visit our wonderland again</span><b>↺</b></button>
+    <div class="final-confetti" aria-hidden="true">✧　♡　✦　♥　✧　♡　✦</div>
+  </section>
+</main>
+<footer>MADE OF STARDUST & A WHOLE LOT OF LOVE</footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
